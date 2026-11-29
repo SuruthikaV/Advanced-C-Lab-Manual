@@ -9,13 +9,46 @@ Algorithm:
 4.	Call the search function and perform other linked list operations as needed.
  
 Program:
+```
+struct Node{
+    int data; 
+    struct Node *next;
+}*head;
 
-//type your code here
+void search(int data)
+{
+ 
+ struct Node *ptr;
+ int item =data;
+ int flag,i=0;
+ ptr=head;
+ if(ptr==NULL)
+ {
+     printf("List is empty\n");
+ }
+ else
+ {
+     while(ptr!=NULL)
+     {
+         if(ptr->data==item)
+         {         
+         printf("item %d found at location %d",item,i+1);
+         flag=0;
+     }i++;
+     ptr=ptr->next;
+     }
+ }
+ if(flag!=0)
+ {
+     printf("Item not found\n");
+ }
+}
+```
+
 
 Output:
 
-//paste your output here
-
+<img width="733" height="457" alt="Screenshot 2026-11-29 085506" src="https://github.com/user-attachments/assets/4818d0bb-0409-41c1-b29d-cb56120e1942" />
 
 
 Result:
@@ -33,12 +66,43 @@ Algorithm:
 4.	Call the insert function and perform other linked list operations as needed.
  
 Program:
+```
+    float data; 
+    struct Node *next;
+}*head;
 
-//type your code here
+void insert(float data)
+{
+    struct Node *n=(struct Node*)malloc(sizeof(struct Node));
+    struct Node *temp;
+    
+    if(head==NULL)
+    {
+        head = n;
+        head->data = data;
+        n->next=NULL;
+        return;
+    }
+    
+    temp=head;
+    
+    while(temp->next!=NULL)
+    {
+        temp=temp->next;
+    }
+    
+    n->data = data;
+    n->next = NULL;
+    temp->next= n;    
+    
+}
+```
+
 
 Output:
 
-//paste your output here
+<img width="405" height="457" alt="Screenshot 2026-11-29 085556" src="https://github.com/user-attachments/assets/2081774d-1c19-470b-bf76-6ad1dc9799fb" />
+
 
  
 Result:
@@ -58,11 +122,32 @@ Algorithm:
  
 Program:
 
-//type your code here
+```
+struct Node
+{
+    struct Node *prev;
+    struct Node *next;
+    char data;
+}*head;
+
+void display()
+{
+    struct Node *ptr;
+    //printf("\n printing values...\n");
+    ptr = head;
+    while(ptr != NULL)
+    {
+        printf("%c ",ptr->data);
+        ptr=ptr->next;
+    }
+}
+```
+
 
 Output:
 
-//paste your output here
+<img width="370" height="432" alt="Screenshot 2026-11-29 085643" src="https://github.com/user-attachments/assets/d19ae040-cce3-431c-add2-15db4fd87bf1" />
+
 
 
 Result:
@@ -83,11 +168,58 @@ Algorithm:
  
 Program:
 
-//type your code here
+```
+struct Node
+{
+    struct Node *prev;
+    struct Node *next;
+    float data;
+}*head;
+
+void insert(float data)
+{
+   struct Node *ptr,*temp;
+ //  int item;
+   ptr = (struct Node *) malloc(sizeof(struct Node));
+   if(ptr == NULL)
+   {
+       printf("OVERFLOW\n");
+   }
+   else
+   {
+       //printf("\nEnter value");
+       //scanf("%d",&item);
+        ptr->data=data;
+       if(head == NULL)
+       {
+           ptr->next = NULL;
+           ptr->prev = NULL;
+           head = ptr;
+       }
+       else
+       {
+          temp = head;
+          while(temp->next!=NULL)
+          {
+              temp = temp->next;
+          }
+          
+          temp->next = ptr;
+          ptr ->prev=temp;
+          ptr->next = NULL;
+          }
+
+       }
+    }
+
+
+```
+
 
 Output:
 
-//paste your output here
+<img width="622" height="432" alt="Screenshot 2026-11-29 085759" src="https://github.com/user-attachments/assets/8fd297e3-a5bc-42b1-af06-2608d4e141fc" />
+
 
 
 Result:
@@ -125,14 +257,43 @@ o	If the element is not found in any node, print a message indicating the elemen
 
 Program:
 
-//type your code here
+```
+struct Node
+{
+    struct Node *prev;
+    struct Node *next;
+    char data;
+}*head;
+
+void delete()
+{
+    struct Node *ptr;
+    if(head == NULL)
+    {
+        printf("UNDERFLOW");
+    }
+    else if(head->next == NULL)
+    {
+        head = NULL;
+        free(head);
+        printf("Node deleted\n");
+    }
+    else
+    {
+        ptr = head;
+        head = head -> next;
+        head -> prev = NULL;
+        free(ptr);
+        printf("Node deleted\n");
+    }
+
+}
+```
+
 
 Output:
 
-//paste your output here
-
-
-
+<img width="562" height="598" alt="Screenshot 2026-11-29 085852" src="https://github.com/user-attachments/assets/82751196-7b83-45db-8a1f-4782865b838c" />
 
 
 Result:
