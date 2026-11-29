@@ -71,21 +71,32 @@ Algorithm:
  
 Program:
 ```
+
 #include <stdio.h>
 
 int main()
 {
-    int n, i, a[10] = {0};
-    scanf("%d", &n);
-    while(n > 0){
-        i = n % 10;
-        if(i >= 0 && i <= 3)
-            a[i]++;
-        n = n / 10;
+    char a[50];
+    int i, j, c;
+
+    printf("Enter a string: ");
+    scanf("%49s", a);
+
+    for(i = 0; i <= 9; i++)
+    {
+        c = 0;
+
+        for(j = 0; a[j] != '\0'; j++)
+        {
+            if(a[j] == i + '0')
+            {
+                c++;
+            }
+        }
+
+        printf("%d ", c);
     }
-    for(i = 0; i < 10; i++){
-        printf("%d ", a[i]);
-    }
+
     return 0;
 }
 ```
@@ -94,6 +105,7 @@ int main()
 Output:
 
 
+<img width="286" height="75" alt="Screenshot 2026-11-29 091424" src="https://github.com/user-attachments/assets/1602a70d-93a8-4ee1-865a-a9218bddaddc" />
 
 
 
